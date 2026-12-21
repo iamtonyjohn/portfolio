@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tony John | Developer</title>
+<meta name="description" content="Portfolio of Tony John: PHP, Python, Flutter and machine learning projects.">
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--text:#17202a;--muted:#5b6675;--line:#e2e6ec;--accent:#0f6fde}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1217;--card:#171d25;--text:#e8edf3;--muted:#9aa6b5;--line:#29313c;--accent:#5aa9ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:16px;padding-bottom:16px}
+nav span a{margin-left:18px;color:var(--muted)}
+header{padding:72px 0 56px}
+header img{width:112px;height:112px;border-radius:50%;border:3px solid var(--line)}
+h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.15;margin:20px 0 8px}
+h2{font-size:1.5rem;margin-bottom:20px}
+.lead{color:var(--muted);font-size:1.15rem;max-width:620px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{padding:10px 20px;border-radius:8px;border:1px solid var(--accent);font-weight:600}
+.btn.main{background:var(--accent);color:var(--bg)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.1rem}
+.card p{color:var(--muted);flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{font-size:.85rem;border:1px solid var(--line);border-radius:20px;padding:2px 12px;background:var(--card)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><strong>Tony John</strong><span><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></span></div></nav>
+
+<header class="wrap">
+  <img src="https://github.com/iamtonyjohn.png?size=240" alt="Tony John">
+  <h1>Hi, I'm Tony John</h1>
+  <p class="lead">A developer who builds web applications, mobile apps and machine learning projects.</p>
+  <div class="btns">
+    <a class="btn main" href="#projects">See my projects</a>
+    <a class="btn" href="https://github.com/iamtonyjohn">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="about">
+    <h2>About me</h2>
+    <p>I work on a PHP (CodeIgniter 3, HMVC) ERP system covering project management, attendance, sub-contractor invoicing, payroll, inventory and accounting. My other projects use Django, Flutter and Python.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="tags"><span>PHP</span><span>CodeIgniter 3</span><span>MySQL</span><span>Python</span><span>Django</span><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Machine Learning</span><span>Jupyter</span></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <article class="card"><h3>E-Book App</h3><p>Sign-in, book management and a PDF reader, backed by a real-time database.</p><div class="tags"><span>Flutter</span><span>Firebase</span></div><a href="https://github.com/iamtonyjohn/ebook">View code →</a></article>
+      <article class="card"><h3>Course Website</h3><p>Course listings and booking, with videos that unlock after payment.</p><div class="tags"><span>Django</span><span>Python</span></div><a href="https://github.com/iamtonyjohn/coursewebsite">View code →</a></article>
+      <article class="card"><h3>Falcon 9 Landing Predictor</h3><p>Machine learning model that predicts whether a SpaceX Falcon 9 first stage will land successfully.</p><div class="tags"><span>Python</span><span>Jupyter</span></div><a href="https://github.com/iamtonyjohn/SpaceX-Falcon-9-First-Stage-Landing-Success-Predictor">View code →</a></article>
+      <article class="card"><h3>To-Do List</h3><p>A simple task manager with create, read, update and delete.</p><div class="tags"><span>PHP</span><span>MySQL</span></div><a href="https://github.com/iamtonyjohn/todo-list-with-php-mysql">View code →</a></article>
+      <article class="card"><h3>Infinite Square Well</h3><p>A Python project on the quantum "particle in a box" model.</p><div class="tags"><span>Python</span><span>Physics</span></div><a href="https://github.com/iamtonyjohn/the-infinite-square-well">View code →</a></article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Get in touch about projects or opportunities.</p>
+    <div class="btns">
+      <a class="btn main" href="mailto:job2tonyjohn@gmail.com">job2tonyjohn@gmail.com</a>
+      <a class="btn" href="https://wa.me/916282539859" target="_blank" rel="noopener">WhatsApp +91 62825 39859</a>
+      <a class="btn" href="https://www.linkedin.com/in/iamtonyjohn" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/iamtonyjohn" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Tony John</div></footer>
+</body>
+</html>
