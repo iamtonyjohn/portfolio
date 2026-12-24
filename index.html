@@ -56,12 +56,12 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 
   <section id="skills">
     <h2>Skills</h2>
-    <div class="tags"><span>PHP</span><span>CodeIgniter 3</span><span>MySQL</span><span>Python</span><span>Django</span><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Machine Learning</span><span>Jupyter</span></div>
+    <div class="tags"><span>PHP</span><span>Laravel</span><span>CodeIgniter 3</span><span>MySQL</span><span>Python</span><span>Django</span><span>Flutter</span><span>Dart</span><span>Firebase</span><span>Machine Learning</span><span>Jupyter</span></div>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="grid">
+    <div class="grid" id="repos">
       <article class="card"><h3>E-Book App</h3><p>Sign-in, book management and a PDF reader, backed by a real-time database.</p><div class="tags"><span>Flutter</span><span>Firebase</span></div><a href="https://github.com/iamtonyjohn/ebook">View code →</a></article>
       <article class="card"><h3>Course Website</h3><p>Course listings and booking, with videos that unlock after payment.</p><div class="tags"><span>Django</span><span>Python</span></div><a href="https://github.com/iamtonyjohn/coursewebsite">View code →</a></article>
       <article class="card"><h3>Falcon 9 Landing Predictor</h3><p>Machine learning model that predicts whether a SpaceX Falcon 9 first stage will land successfully.</p><div class="tags"><span>Python</span><span>Jupyter</span></div><a href="https://github.com/iamtonyjohn/SpaceX-Falcon-9-First-Stage-Landing-Success-Predictor">View code →</a></article>
@@ -83,5 +83,44 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 </main>
 
 <footer><div class="wrap">© 2026 Tony John</div></footer>
+<script>
+/* Loads your public GitHub repositories automatically.
+   Change USER if your GitHub username changes. Repos listed in HIDE are skipped. */
+(function () {
+  var USER = "iamtonyjohn";
+  var HIDE = [USER + ".github.io", "portfolio"];
+  var box = document.getElementById("repos");
+  if (!box || !window.fetch) return;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+    });
+  }
+  function title(name) {
+    return name.replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+  }
+  function card(r) {
+    var tags = [];
+    if (r.language) tags.push(r.language === "Blade" ? "Laravel" : r.language);
+    (r.topics || []).slice(0, 3).forEach(function (t) { tags.push(t); });
+    var live = r.homepage ? ' · <a href="' + esc(r.homepage) + '" target="_blank" rel="noopener">Live demo →</a>' : "";
+    return '<article class="card"><h3>' + esc(title(r.name)) + '</h3>' +
+      '<p>' + esc(r.description || "No description yet.") + '</p>' +
+      '<div class="tags">' + tags.map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + '</div>' +
+      '<div><a href="' + esc(r.html_url) + '" target="_blank" rel="noopener">View code →</a>' + live + '</div></article>';
+  }
+
+  fetch("https://api.github.com/users/" + USER + "/repos?per_page=100&sort=pushed")
+    .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function (repos) {
+      var list = repos.filter(function (r) {
+        return !r.fork && !r.archived && HIDE.indexOf(r.name) === -1;
+      }).sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); });
+      if (list.length) box.innerHTML = list.map(card).join("");
+    })
+    .catch(function () { /* keep the built-in cards if GitHub can't be reached */ });
+})();
+</script>
 </body>
 </html>
